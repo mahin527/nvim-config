@@ -34,14 +34,26 @@ map({
   {
     "<leader>e",
     function()
-      Snacks.explorer()
+      -- closed: open it, open but elsewhere: jump into it, already inside: close it
+      local explorer = Snacks.picker.get({ source = "explorer" })[1]
+      if not explorer then
+        Snacks.explorer()
+      elseif explorer:is_focused() then
+        explorer:close()
+      else
+        explorer:focus("list")
+      end
     end,
-    desc = "Toggle file explorer sidebar",
+    desc = "Explorer sidebar: open / focus / close",
   },
   {
     "<leader>E",
     function()
       Snacks.explorer.reveal()
+      local explorer = Snacks.picker.get({ source = "explorer" })[1]
+      if explorer then
+        explorer:focus("list")
+      end
     end,
     desc = "Reveal current file in explorer",
   },

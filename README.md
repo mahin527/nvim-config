@@ -101,8 +101,9 @@ Mode column: **n** normal, **i** insert, **v/x** visual, **o** operator-pending,
 
 | Keys | Mode | Action |
 |---|---|---|
-| `<leader>e` | n | Show / hide the sidebar |
-| `<leader>E` | n | Reveal the current file in the tree |
+| `<leader>e` | n | Sidebar: open it, jump into it when it is open, close it when you are inside it |
+| `<leader>E` | n | Jump to the sidebar with the current file selected |
+| `sh` / `sl` | n | Move to the window on the left (sidebar) / right (editor) |
 | `sf` | n | Floating explorer (oil) where you rename and move files by editing text |
 
 Inside the sidebar:
@@ -128,7 +129,8 @@ Inside the sidebar:
 | `]d` / `[d` | Next / previous diagnostic |
 | `<C-c>` | Change the working directory to this folder |
 | `<leader>/` | Grep inside this folder |
-| `<C-w>` then `h` / `l` | Move between the sidebar and the editor |
+| `sl` | Back to the editor (`<C-w>l` also works) |
+| `q` | Close the sidebar |
 
 
 | Keys | Mode | Action |
