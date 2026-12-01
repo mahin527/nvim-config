@@ -2,6 +2,16 @@ local gh = function(x)
   return "https://github.com/" .. x
 end
 
+-- markdown-preview needs its node app installed after install/update
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    local spec, kind = ev.data.spec, ev.data.kind
+    if spec.name == "markdown-preview.nvim" and (kind == "install" or kind == "update") then
+      vim.system({ "npm", "install" }, { cwd = ev.data.path .. "/app" }):wait()
+    end
+  end,
+})
+
 vim.pack.add({
   -- UI
   { src = gh("craftzdog/solarized-osaka.nvim") },
@@ -42,8 +52,16 @@ vim.pack.add({
   { src = gh("marilari88/neotest-vitest") },
   { src = gh("nvim-neotest/neotest-jest") },
   { src = gh("coder/claudecode.nvim") },
+  -- kulala >= 7 needs a license token, so stay on the last free release
+  { src = gh("mistweaverco/kulala.nvim"), version = "v6.9.2" },
   { src = gh("MunifTanjim/nui.nvim") },
   { src = gh("vuki656/package-info.nvim") },
+  -- Workflow
+  { src = gh("folke/persistence.nvim") },
+  { src = gh("ThePrimeagen/harpoon"), version = "harpoon2" },
+  { src = gh("iamcco/markdown-preview.nvim") },
+  { src = gh("rachartier/tiny-inline-diagnostic.nvim") },
+  { src = gh("dmmulroy/ts-error-translator.nvim") },
   -- LSP
   { src = gh("neovim/nvim-lspconfig") },
   { src = gh("mason-org/mason.nvim") },

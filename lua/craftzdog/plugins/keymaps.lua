@@ -545,3 +545,117 @@ vim.api.nvim_create_autocmd("BufEnter", {
     })
   end,
 })
+
+-- MongoDB shell (set MONGODB_URI to pick a database, otherwise localhost)
+map({
+  {
+    "<leader>nm",
+    function()
+      local cmd = { "mongosh" }
+      if vim.env.MONGODB_URI and vim.env.MONGODB_URI ~= "" then
+        cmd[#cmd + 1] = vim.env.MONGODB_URI
+      end
+      Snacks.terminal.toggle(cmd, { win = { position = "bottom", height = 0.35 } })
+    end,
+    desc = "Toggle mongosh",
+  },
+})
+
+-- REST client (kulala), only in .http files
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "http", "rest" },
+  callback = function(ev)
+    local kulala = function(fn)
+      return function()
+        require("kulala")[fn]()
+      end
+    end
+    map({
+      { "<leader>rs", kulala("run"), desc = "Send request", mode = { "n", "v" }, buffer = ev.buf },
+      { "<leader>ra", kulala("run_all"), desc = "Send all requests", buffer = ev.buf },
+      { "<leader>rr", kulala("replay"), desc = "Replay last request", buffer = ev.buf },
+      { "<leader>rt", kulala("toggle_view"), desc = "Toggle body/headers view", buffer = ev.buf },
+      { "<leader>re", kulala("set_selected_env"), desc = "Select environment", buffer = ev.buf },
+      { "<leader>rc", kulala("copy"), desc = "Copy request as curl", buffer = ev.buf },
+      { "<leader>rf", kulala("search"), desc = "Find request", buffer = ev.buf },
+      { "]r", kulala("jump_next"), desc = "Next request", buffer = ev.buf },
+      { "[r", kulala("jump_prev"), desc = "Previous request", buffer = ev.buf },
+    })
+  end,
+})
+
+-- Sessions
+map({
+  {
+    "<leader>qs",
+    function()
+      require("persistence").load()
+    end,
+    desc = "Restore session (cwd)",
+  },
+  {
+    "<leader>ql",
+    function()
+      require("persistence").load({ last = true })
+    end,
+    desc = "Restore last session",
+  },
+  {
+    "<leader>qd",
+    function()
+      require("persistence").stop()
+    end,
+    desc = "Don't save this session",
+  },
+})
+
+-- Harpoon
+local harpoon = function()
+  return require("harpoon")
+end
+map({
+  {
+    "<leader>ha",
+    function()
+      harpoon():list():add()
+    end,
+    desc = "Harpoon: add file",
+  },
+  {
+    "<leader>hh",
+    function()
+      harpoon().ui:toggle_quick_menu(harpoon():list())
+    end,
+    desc = "Harpoon: menu",
+  },
+})
+for i = 1, 4 do
+  map({
+    {
+      "<leader>" .. i,
+      function()
+        harpoon():list():select(i)
+      end,
+      desc = "Harpoon: file " .. i,
+    },
+  })
+end
+
+-- Zen mode
+map({
+  {
+    "<leader>z",
+    function()
+      Snacks.zen()
+    end,
+    desc = "Zen mode",
+  },
+})
+
+-- Markdown preview, only in markdown files
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "markdown", "markdown.mdx" },
+  callback = function(ev)
+    map({ { "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown preview", buffer = ev.buf } })
+  end,
+})

@@ -171,11 +171,7 @@ require("codediff").setup({
 vim.diagnostic.config({
   underline = true,
   update_in_insert = false,
-  virtual_text = {
-    spacing = 4,
-    source = "if_many",
-    prefix = "●",
-  },
+  virtual_text = false, -- rendered by tiny-inline-diagnostic
   severity_sort = true,
   signs = {
     text = {
@@ -186,3 +182,14 @@ vim.diagnostic.config({
     },
   },
 })
+
+require("tiny-inline-diagnostic").setup({
+  preset = "modern",
+  options = {
+    show_source = { enabled = true, if_many = true },
+    multilines = { enabled = true },
+  },
+})
+
+-- Plain-English TypeScript errors
+require("ts-error-translator").setup()

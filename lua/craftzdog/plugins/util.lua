@@ -51,3 +51,10 @@ require("copilot").setup({
     help = true,
   },
 })
+
+-- Sessions
+vim.opt.sessionoptions = "buffers,curdir,tabpages,winsize,help,globals,skiprtp,folds"
+require("persistence").setup()
+
+-- Hot files
+require("harpoon"):setup()

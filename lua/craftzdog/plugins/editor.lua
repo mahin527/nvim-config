@@ -106,6 +106,10 @@ require("which-key").setup({
     { "<leader>x", group = "debug" },
     { "<leader>t", group = "test" },
     { "<leader>n", group = "node" },
+    { "<leader>r", group = "rest" },
+    { "<leader>h", group = "harpoon" },
+    { "<leader>q", group = "session" },
+    { "<leader>m", group = "markdown" },
     { "<leader>a", group = "ai (claude)" },
   },
 })

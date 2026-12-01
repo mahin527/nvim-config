@@ -122,3 +122,8 @@ vim.api.nvim_create_autocmd("FileType", {
 require("package-info").setup({
   hide_up_to_date = true,
 })
+
+-- REST client (.http files)
+require("kulala").setup({
+  global_keymaps = false,
+})
