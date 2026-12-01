@@ -106,6 +106,8 @@ Mode column: **n** normal, **i** insert, **v/x** visual, **o** operator-pending,
 | `sh` / `sl` | n | Move to the window on the left (sidebar) / right (editor) |
 | `sf` | n | Floating explorer (oil) where you rename and move files by editing text |
 
+One `:q` in your last file window quits Neovim even with the sidebar open (it refuses, as usual, when there are unsaved changes).
+
 Inside the sidebar:
 
 | Keys | Action |
