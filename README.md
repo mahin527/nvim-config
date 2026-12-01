@@ -20,6 +20,7 @@ A Neovim 0.12 setup for **MERN / TypeScript development**, built on the new buil
   - [File explorer sidebar](#file-explorer-sidebar)
   - [Find and navigate](#find-and-navigate)
   - [Code (LSP)](#code-lsp)
+  - [Selecting and copying text](#selecting-and-copying-text)
   - [Editing and text objects](#editing-and-text-objects)
   - [Search and replace](#search-and-replace)
   - [Git](#git)
@@ -175,6 +176,48 @@ Inside the sidebar:
 | `<leader>cu` | n | Remove unused imports |
 | `<leader>cM` | n | Add missing imports |
 | `<leader>cl` | n | LSP info |
+
+### Selecting and copying text
+
+The mouse is off, so selecting is done with Visual mode. Press `Esc` first to be in Normal mode.
+
+| Keys | Action |
+|---|---|
+| `v` | Start selecting characters (extend with `h` `j` `k` `l`) |
+| `V` | Start selecting whole lines (extend with `j` / `k`) |
+| `<C-v>` | Start selecting a rectangular block |
+| `<C-a>` | Select the whole file |
+| `Esc` | Cancel the selection |
+
+Select in one go by adding a text object after `v`:
+
+| Keys | Selects |
+|---|---|
+| `viw` / `vaw` | The word under the cursor (without / with the space after it) |
+| `vip` / `vap` | The paragraph |
+| `vi"` / `va"` | Inside / including a pair of quotes (also `'`, `` ` ``) |
+| `vi(` / `va(` | Inside / including parentheses (also `[`, `{`, `<`) |
+| `vit` / `vat` | Inside / including an HTML tag pair |
+| `vif` / `vaf` | Inside / around a function |
+| `vaj` / `vij` | A JSX element / its content |
+| `vix` / `vax` | A JSX attribute value / the whole attribute |
+| `gS` | Grow the selection one Treesitter node at a time (press again to widen) |
+
+What to do with a selection:
+
+| Keys | Action |
+|---|---|
+| `y` | Copy (goes to the system clipboard too) |
+| `d` | Cut |
+| `<leader>d` | Delete without overwriting what you copied |
+| `c` | Delete and start typing |
+| `<` / `>` | Indent left / right |
+| `gc` | Comment / uncomment |
+| `p` | Paste over the selection |
+| `<leader>cc` | Copy as a Markdown code block with file and line |
+| `<leader>as` | Send to Claude Code |
+
+Without selecting first: `yy` copy a line, `yiw` copy a word, `ciw` change a word, `dd` cut a line, `p` paste after the cursor, `P` before it.
 
 ### Editing and text objects
 
