@@ -674,3 +674,43 @@ map({
   { "ax", select("@jsx_attribute.outer"), desc = "Around JSX attribute", mode = { "x", "o" } },
   { "ix", select("@jsx_attribute.inner"), desc = "Inside JSX attribute", mode = { "x", "o" } },
 })
+
+-- Search and replace (grug-far)
+map({
+  {
+    "<leader>sr",
+    function()
+      require("grug-far").open()
+    end,
+    desc = "Search and replace (project)",
+  },
+  {
+    "<leader>sw",
+    function()
+      require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } })
+    end,
+    desc = "Replace word under cursor (project)",
+  },
+  {
+    "<leader>sr",
+    function()
+      require("grug-far").with_visual_selection()
+    end,
+    desc = "Replace selection (project)",
+    mode = "x",
+  },
+  {
+    "<leader>sf",
+    function()
+      require("grug-far").open({ prefills = { paths = vim.fn.expand("%") } })
+    end,
+    desc = "Search and replace (current file)",
+  },
+})
+
+-- GitHub (octo)
+map({
+  { "<leader>gp", "<cmd>Octo pr list<cr>", desc = "GitHub: pull requests" },
+  { "<leader>gP", "<cmd>Octo pr create<cr>", desc = "GitHub: create pull request" },
+  { "<leader>gi", "<cmd>Octo issue list<cr>", desc = "GitHub: issues" },
+})

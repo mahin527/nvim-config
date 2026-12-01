@@ -1,0 +1,173 @@
+{
+  "Express app": {
+    "prefix": "expapp",
+    "body": [
+      "import express from \"express\";",
+      "",
+      "const app = express();",
+      "const PORT = process.env.PORT ?? ${1:3000};",
+      "",
+      "app.use(express.json());",
+      "",
+      "app.get(\"/health\", (_req, res) => {",
+      "  res.json({ ok: true });",
+      "});",
+      "",
+      "app.listen(PORT, () => {",
+      "  console.log(`Server listening on http://localhost:\\${PORT}`);",
+      "});"
+    ],
+    "description": "Minimal Express server"
+  },
+  "Express router": {
+    "prefix": "exrouter",
+    "body": [
+      "import { Router } from \"express\";",
+      "",
+      "const router = Router();",
+      "",
+      "router.get(\"/\", ${1:list});",
+      "router.post(\"/\", ${2:create});",
+      "router.get(\"/:id\", ${3:getOne});",
+      "router.put(\"/:id\", ${4:update});",
+      "router.delete(\"/:id\", ${5:remove});",
+      "",
+      "export default router;"
+    ],
+    "description": "Express router with CRUD routes"
+  },
+  "Express controller": {
+    "prefix": "excontroller",
+    "body": [
+      "export const ${1:getItems} = async (req, res, next) => {",
+      "  try {",
+      "    $0",
+      "    res.json({ ok: true });",
+      "  } catch (error) {",
+      "    next(error);",
+      "  }",
+      "};"
+    ],
+    "description": "Async Express handler with error forwarding"
+  },
+  "Express middleware": {
+    "prefix": "exmiddleware",
+    "body": [
+      "export const ${1:authenticate} = (req, res, next) => {",
+      "  $0",
+      "  next();",
+      "};"
+    ],
+    "description": "Express middleware"
+  },
+  "Express error handler": {
+    "prefix": "exerror",
+    "body": [
+      "// eslint-disable-next-line no-unused-vars",
+      "export const errorHandler = (err, _req, res, _next) => {",
+      "  const status = err.status ?? 500;",
+      "  res.status(status).json({ message: err.message ?? \"Internal Server Error\" });",
+      "};"
+    ],
+    "description": "Express error-handling middleware"
+  },
+  "Mongoose model": {
+    "prefix": "mmodel",
+    "body": [
+      "import mongoose, { Schema } from \"mongoose\";",
+      "",
+      "const ${1:item}Schema = new Schema(",
+      "  {",
+      "    ${2:name}: { type: String, required: true, trim: true },",
+      "    $0",
+      "  },",
+      "  { timestamps: true },",
+      ");",
+      "",
+      "export const ${3:Item} = mongoose.model(\"${3:Item}\", ${1:item}Schema);"
+    ],
+    "description": "Mongoose schema and model"
+  },
+  "Mongoose connect": {
+    "prefix": "mconnect",
+    "body": [
+      "import mongoose from \"mongoose\";",
+      "",
+      "export const connectDB = async () => {",
+      "  await mongoose.connect(process.env.MONGODB_URI);",
+      "  console.log(\"MongoDB connected\");",
+      "};"
+    ],
+    "description": "Connect to MongoDB with Mongoose"
+  },
+  "Zod schema": {
+    "prefix": "zschema",
+    "body": [
+      "import { z } from \"zod\";",
+      "",
+      "export const ${1:item}Schema = z.object({",
+      "  ${2:name}: z.string().min(1),",
+      "  $0",
+      "});",
+      "",
+      "export type ${3:Item} = z.infer<typeof ${1:item}Schema>;"
+    ],
+    "description": "Zod schema with inferred type"
+  },
+  "TanStack useQuery": {
+    "prefix": "usequery",
+    "body": [
+      "const { data, isLoading, error } = useQuery({",
+      "  queryKey: [\"${1:items}\"],",
+      "  queryFn: () => fetch(\"${2:/api/items}\").then((res) => res.json()),",
+      "});"
+    ],
+    "description": "TanStack Query useQuery"
+  },
+  "TanStack useMutation": {
+    "prefix": "usemutation",
+    "body": [
+      "const ${1:mutation} = useMutation({",
+      "  mutationFn: (${2:payload}) =>",
+      "    fetch(\"${3:/api/items}\", {",
+      "      method: \"POST\",",
+      "      headers: { \"Content-Type\": \"application/json\" },",
+      "      body: JSON.stringify(${2:payload}),",
+      "    }).then((res) => res.json()),",
+      "  onSuccess: () => {",
+      "    queryClient.invalidateQueries({ queryKey: [\"${4:items}\"] });",
+      "  },",
+      "});"
+    ],
+    "description": "TanStack Query useMutation"
+  },
+  "Fetch with try/catch": {
+    "prefix": "fetchtc",
+    "body": [
+      "try {",
+      "  const res = await fetch(${1:url});",
+      "  if (!res.ok) throw new Error(`Request failed: \\${res.status}`);",
+      "  const data = await res.json();",
+      "  $0",
+      "} catch (error) {",
+      "  console.error(error);",
+      "}"
+    ],
+    "description": "fetch with error handling"
+  },
+  "Custom hook": {
+    "prefix": "hook",
+    "body": [
+      "export function use${1:Thing}() {",
+      "  const [${2:state}, set${2/(.*)/${2:/capitalize}/}] = useState(${3:null});",
+      "",
+      "  useEffect(() => {",
+      "    $0",
+      "  }, []);",
+      "",
+      "  return { ${2:state} };",
+      "}"
+    ],
+    "description": "React custom hook"
+  }
+}

@@ -127,3 +127,11 @@ require("package-info").setup({
 require("kulala").setup({
   global_keymaps = false,
 })
+
+-- Project-wide search and replace
+require("grug-far").setup({})
+
+-- GitHub PRs and issues (needs `gh auth login`)
+require("octo").setup({
+  picker = "snacks",
+})

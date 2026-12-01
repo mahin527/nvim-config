@@ -52,11 +52,15 @@ vim.pack.add({
   { src = gh("marilari88/neotest-vitest") },
   { src = gh("nvim-neotest/neotest-jest") },
   { src = gh("coder/claudecode.nvim") },
-  -- kulala >= 7 needs a license token, so stay on the last free release
-  { src = gh("mistweaverco/kulala.nvim"), version = "v6.9.2" },
+  -- kulala >= 6 needs the closed-source kulala-core binary; v5 is pure Lua + curl
+  { src = gh("mistweaverco/kulala.nvim"), version = "v5.3.4" },
   { src = gh("MunifTanjim/nui.nvim") },
+  { src = gh("pwntester/octo.nvim") },
+  { src = gh("MagicDuck/grug-far.nvim") },
   { src = gh("vuki656/package-info.nvim") },
   -- Workflow
+  { src = gh("rafamadriz/friendly-snippets") },
+  { src = gh("folke/ts-comments.nvim") },
   { src = gh("folke/persistence.nvim") },
   { src = gh("ThePrimeagen/harpoon"), version = "harpoon2" },
   { src = gh("iamcco/markdown-preview.nvim") },

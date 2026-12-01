@@ -109,10 +109,14 @@ require("which-key").setup({
     { "<leader>r", group = "rest" },
     { "<leader>h", group = "harpoon" },
     { "<leader>q", group = "session" },
+    { "<leader>s", group = "search/replace" },
     { "<leader>m", group = "markdown" },
     { "<leader>a", group = "ai (claude)" },
   },
 })
+
+-- Correct comment syntax inside JSX and embedded languages
+require("ts-comments").setup()
 
 -- Git integration
 require("gitsigns").setup()

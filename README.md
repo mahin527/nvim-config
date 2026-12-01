@@ -20,6 +20,7 @@ A Neovim 0.12 setup for **MERN / TypeScript development**, built on the new buil
   - [Find and navigate](#find-and-navigate)
   - [Code (LSP)](#code-lsp)
   - [Editing and text objects](#editing-and-text-objects)
+  - [Search and replace](#search-and-replace)
   - [Git](#git)
   - [Debugging](#debugging)
   - [Testing](#testing)
@@ -28,6 +29,7 @@ A Neovim 0.12 setup for **MERN / TypeScript development**, built on the new buil
   - [Claude Code](#claude-code)
   - [Workflow](#workflow)
   - [Insert mode](#insert-mode)
+  - [Snippets](#snippets)
   - [Commands](#commands)
 - [Plugins](#plugins)
 - [Language servers and formatters](#language-servers-and-formatters)
@@ -150,6 +152,17 @@ Mode column: **n** normal, **i** insert, **v/x** visual, **o** operator-pending,
 
 Examples: `daf` delete a function, `cia` change an argument, `vaj` select a JSX element, `dij` empty an element, `cix` change an attribute value.
 
+### Search and replace
+
+Project-wide, with a live preview (grug-far). Its buffer shows the available keys in the header.
+
+| Keys | Mode | Action |
+|---|---|---|
+| `<leader>sr` | n | Search and replace in the project |
+| `<leader>sr` | x | Replace the selected text in the project |
+| `<leader>sw` | n | Replace the word under the cursor in the project |
+| `<leader>sf` | n | Search and replace in the current file |
+
 ### Git
 
 | Keys | Mode | Action |
@@ -165,6 +178,11 @@ Examples: `daf` delete a function, `cia` change an argument, `vaj` select a JSX 
 | `<leader>dv` | n | Toggle side-by-side diff view (CodeDiff) |
 | `<leader>dh` | n | File history of the current file |
 | `<leader>dH` | n | Repository history |
+| `<leader>gp` | n | GitHub: pull requests (octo) |
+| `<leader>gP` | n | GitHub: create a pull request |
+| `<leader>gi` | n | GitHub: issues |
+
+Inside an Octo buffer use `:Octo` commands for review, comments and checkout (needs `gh auth login`).
 
 ### Debugging
 
@@ -220,7 +238,7 @@ Only inside `package.json`:
 
 ### REST client
 
-Only inside `.http` files ([kulala](https://github.com/mistweaverco/kulala.nvim), pinned to `v6.9.2`, the last release that needs no license token).
+Only inside `.http` files ([kulala](https://github.com/mistweaverco/kulala.nvim), pinned to `v5.3.4`: newer releases need a closed-source `kulala-core` binary, v5 is plain Lua + `curl`).
 
 | Keys | Mode | Action |
 |---|---|---|
@@ -274,6 +292,28 @@ Buffers that Claude changes on disk reload automatically.
 | `<C-]>` | Dismiss suggestion |
 | `<C-k>` | Signature help |
 
+### Snippets
+
+Type the prefix and accept the completion item (`<CR>`); `<Tab>` / `<S-Tab>` jump between placeholders.
+
+| Prefix | Inserts |
+|---|---|
+| `rfce`, `rafce`, `rfc`, `useState`, `useEffect` ... | React components and hooks (friendly-snippets) |
+| `expapp` | Express server |
+| `exrouter` | Express router with CRUD routes |
+| `excontroller` | Async handler that forwards errors |
+| `exmiddleware`, `exerror` | Middleware and error handler |
+| `mmodel` | Mongoose schema and model |
+| `mconnect` | Mongoose connection |
+| `zschema` | Zod schema with inferred type |
+| `usequery`, `usemutation` | TanStack Query |
+| `fetchtc` | `fetch` with error handling |
+| `hook` | Custom React hook |
+
+Your own snippets live in `snippets/mern.json`.
+
+`gc` / `gcc` comments code and uses the right syntax inside JSX (`{/* ... */}`). Tailwind class completion also works inside `cn()`, `cva()`, `clsx()`, `cx()` and `twMerge()`.
+
 ### Commands
 
 | Command | Action |
@@ -295,10 +335,10 @@ On save, ESLint auto-fixes run first (when an ESLint config exists), then the fo
 | Navigation | snacks picker, oil, flash, harpoon, persistence |
 | Syntax | nvim-treesitter, treesitter-textobjects, treesitter-context, ts-autotag, todo-comments, nvim-highlight-colors |
 | LSP and completion | nvim-lspconfig, mason, mason-tool-installer, blink.cmp, SchemaStore, ts-error-translator |
-| Editing | mini.pairs, mini.surround, conform |
+| Editing | mini.pairs, mini.surround, ts-comments, friendly-snippets, conform |
 | Git | gitsigns, mini.diff, codediff, lazygit (via snacks), gitlinker |
 | Debug and test | nvim-dap, nvim-dap-ui, nvim-dap-virtual-text, neotest (vitest, jest) |
-| Tools | kulala (HTTP), package-info, markdown-preview |
+| Tools | kulala (HTTP), package-info, markdown-preview, grug-far (project replace), octo (GitHub PRs) |
 | AI | copilot.lua, claudecode.nvim |
 | Help | which-key |
 
@@ -316,8 +356,9 @@ Installed automatically by Mason on start (never auto-updated):
 
 ```
 init.lua                      entry point
-after/lsp/                    per-server settings (vtsls, jsonls, yamlls, ...)
+after/lsp/                    per-server settings (vtsls, jsonls, yamlls, tailwindcss, ...)
 after/queries/                custom Treesitter queries (JSX text objects)
+snippets/                     own Express / Mongoose / React snippets
 lua/craftzdog/
   config/                     options, keymaps, autocmds, commands
   plugins/

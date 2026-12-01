@@ -1,0 +1,11 @@
+{
+  "name": "mern-snippets",
+  "contributes": {
+    "snippets": [
+      {
+        "language": ["javascript", "typescript", "javascriptreact", "typescriptreact"],
+        "path": "./mern.json"
+      }
+    ]
+  }
+}
