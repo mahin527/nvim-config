@@ -88,7 +88,17 @@ map({
   },
   { ";e", Snacks.picker.diagnostics, desc = "Diagnostics" },
   { ";n", Snacks.picker.notifications, desc = "Notifications" },
-  { ";h", Snacks.picker.git_diff, desc = "Git Diff (Hunks)" },
+  {
+    ";h",
+    function()
+      if not Snacks.git.get_root() then
+        vim.notify("Not a git repository (run `git init` to start one)", vim.log.levels.WARN)
+        return
+      end
+      Snacks.picker.git_diff()
+    end,
+    desc = "Git Diff (Hunks)",
+  },
   {
     "]]",
     function()
