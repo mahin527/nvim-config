@@ -22,7 +22,8 @@ vim.opt.sidescrolloff = 8
 
 vim.opt.signcolumn = "yes"
 
-vim.opt.cmdheight = 0
+-- One spare row under the statusline so it does not touch the screen edge (fullscreen terminals)
+vim.opt.cmdheight = 1
 vim.opt.laststatus = 3
 
 vim.opt.winborder = "rounded"
