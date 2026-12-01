@@ -659,3 +659,18 @@ vim.api.nvim_create_autocmd("FileType", {
     map({ { "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown preview", buffer = ev.buf } })
   end,
 })
+
+-- JSX text objects (queries live in after/queries)
+map({
+  { "aj", select("@jsx_element.outer"), desc = "Around JSX element", mode = { "x", "o" } },
+  {
+    "ij",
+    function()
+      Craftzdog.editor.select_jsx_inner()
+    end,
+    desc = "Inside JSX element",
+    mode = { "x", "o" },
+  },
+  { "ax", select("@jsx_attribute.outer"), desc = "Around JSX attribute", mode = { "x", "o" } },
+  { "ix", select("@jsx_attribute.inner"), desc = "Inside JSX attribute", mode = { "x", "o" } },
+})

@@ -230,4 +230,38 @@ function M.run_npm_script()
   end)
 end
 
+--- Select the content between the tags of the nearest enclosing JSX element
+function M.select_jsx_inner()
+  local node = vim.treesitter.get_node()
+  while node and node:type() ~= "jsx_element" do
+    node = node:parent()
+  end
+  if not node then
+    return
+  end
+  local open = node:field("open_tag")[1]
+  local close = node:field("close_tag")[1]
+  if not open or not close then
+    return
+  end
+  local _, _, srow, scol = open:range()
+  local erow, ecol = close:range()
+  -- end is exclusive: step back one character, crossing a line break if needed
+  if ecol > 0 then
+    ecol = ecol - 1
+  elseif erow > srow then
+    erow = erow - 1
+    ecol = math.max(#vim.api.nvim_buf_get_lines(0, erow, erow + 1, false)[1] - 1, 0)
+  else
+    return
+  end
+  if erow < srow or (erow == srow and ecol < scol) then
+    return
+  end
+  vim.cmd("normal! \27")
+  vim.api.nvim_win_set_cursor(0, { srow + 1, scol })
+  vim.cmd("normal! v")
+  vim.api.nvim_win_set_cursor(0, { erow + 1, ecol })
+end
+
 return M
