@@ -8,6 +8,17 @@ require("solarized-osaka").setup({
 })
 vim.cmd.colorscheme("solarized-osaka")
 
+-- Transparent statusline background: only the coloured blocks (mode, position...) are drawn. In a
+-- fullscreen terminal the window height is rarely a multiple of the row height, so a few spare
+-- pixels show under the last row; with no bar edge there they just look like background.
+for _, group in ipairs({ "StatusLine", "StatusLineNC" }) do
+  vim.api.nvim_set_hl(
+    0,
+    group,
+    vim.tbl_extend("force", vim.api.nvim_get_hl(0, { name = group, link = false }), { bg = "NONE" })
+  )
+end
+
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
 
@@ -57,9 +68,16 @@ require("tiny-cmdline").setup({
   },
 })
 
+local lualine_theme = require("lualine.themes.auto")
+for _, mode in pairs(lualine_theme) do
+  if type(mode) == "table" and mode.c then
+    mode.c.bg = "None"
+  end
+end
+
 require("lualine").setup({
   options = {
-    theme = "auto",
+    theme = lualine_theme,
     globalstatus = true,
     refresh = {
       events = {
