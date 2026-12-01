@@ -264,4 +264,94 @@ function M.select_jsx_inner()
   vim.api.nvim_win_set_cursor(0, { erow + 1, ecol })
 end
 
+--- Directory of the current file (falls back to the cwd)
+---@return string
+local function current_dir()
+  local name = vim.api.nvim_buf_get_name(0)
+  if name == "" then
+    return get_cwd()
+  end
+  return vim.fs.dirname(name)
+end
+
+--- Create a file or folder (a trailing "/" makes a folder) and open it
+---@param base string directory the typed name is relative to
+function M.new_file(base)
+  vim.ui.input({ prompt = "New file (end with / for a folder): ", default = "", completion = "file" }, function(input)
+    if not input or input == "" then
+      return
+    end
+    local path = vim.fs.normalize(base .. "/" .. input)
+    if input:sub(-1) == "/" then
+      vim.fn.mkdir(path, "p")
+      vim.notify("Created folder " .. vim.fn.fnamemodify(path, ":~:."))
+      return
+    end
+    vim.fn.mkdir(vim.fs.dirname(path), "p")
+    vim.cmd.edit(vim.fn.fnameescape(path))
+  end)
+end
+
+function M.new_file_here()
+  M.new_file(current_dir())
+end
+
+function M.new_file_root()
+  M.new_file(get_cwd())
+end
+
+--- Delete the current file (to the trash when `gio` exists) and close its buffer
+function M.delete_file()
+  local path = vim.api.nvim_buf_get_name(0)
+  if path == "" or vim.fn.filereadable(path) == 0 then
+    vim.notify("The current buffer is not a file on disk", vim.log.levels.WARN)
+    return
+  end
+  local short = vim.fn.fnamemodify(path, ":~:.")
+  if vim.fn.confirm("Delete " .. short .. "?", "&Yes\n&No", 2) ~= 1 then
+    return
+  end
+  local ok
+  if vim.fn.executable("gio") == 1 then
+    ok = vim.system({ "gio", "trash", path }):wait().code == 0
+  else
+    ok = os.remove(path) ~= nil
+  end
+  if not ok then
+    vim.notify("Could not delete " .. short, vim.log.levels.ERROR)
+    return
+  end
+  Snacks.bufdelete()
+  vim.notify("Deleted " .. short)
+end
+
+--- Copy the current file next to the original under a new name
+function M.duplicate_file()
+  local path = vim.api.nvim_buf_get_name(0)
+  if path == "" or vim.fn.filereadable(path) == 0 then
+    vim.notify("The current buffer is not a file on disk", vim.log.levels.WARN)
+    return
+  end
+  vim.ui.input({ prompt = "Duplicate as: ", default = path }, function(input)
+    if not input or input == "" or input == path then
+      return
+    end
+    vim.fn.mkdir(vim.fs.dirname(input), "p")
+    local ok, err = vim.uv.fs_copyfile(path, input)
+    if not ok then
+      vim.notify("Copy failed: " .. tostring(err), vim.log.levels.ERROR)
+      return
+    end
+    vim.cmd.edit(vim.fn.fnameescape(input))
+  end)
+end
+
+--- Yank the file name (and variants) into the system clipboard
+---@param modifier string ":t" file name, ":t:r" name without extension, ":h" directory
+function M.yank_name(modifier)
+  local text = vim.fn.expand("%" .. modifier)
+  vim.fn.setreg("+", text)
+  vim.notify("Yanked " .. text)
+end
+
 return M

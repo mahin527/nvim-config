@@ -103,6 +103,7 @@ require("which-key").setup({
     { "<leader>g", group = "git" },
     { "<leader>y", group = "yank" },
     { "<leader>b", group = "buffer" },
+    { "<leader>o", group = "file operations" },
     { "<leader>x", group = "debug" },
     { "<leader>t", group = "test" },
     { "<leader>n", group = "node" },

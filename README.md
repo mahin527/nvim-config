@@ -18,6 +18,7 @@ A Neovim 0.12 setup for **MERN / TypeScript development**, built on the new buil
   - [Basics](#basics)
   - [Windows and tabs](#windows-and-tabs)
   - [File explorer sidebar](#file-explorer-sidebar)
+  - [File operations](#file-operations)
   - [Find and navigate](#find-and-navigate)
   - [Code (LSP)](#code-lsp)
   - [Selecting and copying text](#selecting-and-copying-text)

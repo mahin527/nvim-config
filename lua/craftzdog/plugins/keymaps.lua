@@ -17,6 +17,36 @@ local map = function(keymaps)
   end
 end
 
+-- File operations (current file / new files)
+map({
+  { "<leader>on", Craftzdog.editor.new_file_here, desc = "New file (next to current file)" },
+  { "<leader>oN", Craftzdog.editor.new_file_root, desc = "New file (project root)" },
+  { "<leader>od", Craftzdog.editor.delete_file, desc = "Delete current file (trash)" },
+  {
+    "<leader>or",
+    function()
+      require("snacks").rename.rename_file()
+    end,
+    desc = "Rename / move current file",
+  },
+  { "<leader>oc", Craftzdog.editor.duplicate_file, desc = "Duplicate current file" },
+  {
+    "<leader>oy",
+    function()
+      Craftzdog.editor.yank_name(":t")
+    end,
+    desc = "Yank file name",
+  },
+  {
+    "<leader>oY",
+    function()
+      Craftzdog.editor.yank_name(":t:r")
+    end,
+    desc = "Yank file name without extension",
+  },
+  { "<C-s>", "<cmd>w<cr>", desc = "Save file", mode = { "n", "i", "v" } },
+})
+
 -- Oil - File explorer
 map({
   {
