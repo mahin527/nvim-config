@@ -17,6 +17,7 @@ A Neovim 0.12 setup for **MERN / TypeScript development**, built on the new buil
 - [Shortcuts](#shortcuts)
   - [Basics](#basics)
   - [Windows and tabs](#windows-and-tabs)
+  - [File explorer sidebar](#file-explorer-sidebar)
   - [Find and navigate](#find-and-navigate)
   - [Code (LSP)](#code-lsp)
   - [Editing and text objects](#editing-and-text-objects)
@@ -94,7 +95,41 @@ Mode column: **n** normal, **i** insert, **v/x** visual, **o** operator-pending,
 | `te` | n | New tab |
 | `<Tab>` / `<S-Tab>` | n | Next / previous tab |
 
-### Find and navigate
+### File explorer sidebar
+
+`nvim .` (or `nvim some/folder`) opens a VS Code style tree on the left and leaves the rest of the screen for your files. The tree follows the file you are editing and shows hidden files.
+
+| Keys | Mode | Action |
+|---|---|---|
+| `<leader>e` | n | Show / hide the sidebar |
+| `<leader>E` | n | Reveal the current file in the tree |
+| `sf` | n | Floating explorer (oil) where you rename and move files by editing text |
+
+Inside the sidebar:
+
+| Keys | Action |
+|---|---|
+| `l` or `<CR>` | Open file / expand folder |
+| `h` | Collapse folder |
+| `Z` | Collapse all folders |
+| `<BS>` | Go up one directory |
+| `.` | Focus the folder under the cursor |
+| `a` | Add a file (end the name with `/` for a folder) |
+| `r` | Rename |
+| `d` | Delete (goes to the trash) |
+| `c` / `m` | Copy / move |
+| `y` / `p` | Yank / paste |
+| `H` | Show / hide dotfiles |
+| `I` | Show / hide git-ignored files |
+| `P` | Toggle preview |
+| `o` | Open with the system application |
+| `u` | Refresh |
+| `]g` / `[g` | Next / previous git change |
+| `]d` / `[d` | Next / previous diagnostic |
+| `<C-c>` | Change the working directory to this folder |
+| `<leader>/` | Grep inside this folder |
+| `<C-w>` then `h` / `l` | Move between the sidebar and the editor |
+
 
 | Keys | Mode | Action |
 |---|---|---|

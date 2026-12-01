@@ -31,6 +31,20 @@ map({
 -- Snacks
 local Snacks = require("snacks")
 map({
+  {
+    "<leader>e",
+    function()
+      Snacks.explorer()
+    end,
+    desc = "Toggle file explorer sidebar",
+  },
+  {
+    "<leader>E",
+    function()
+      Snacks.explorer.reveal()
+    end,
+    desc = "Reveal current file in explorer",
+  },
   { ";f", Snacks.picker.files, desc = "Find files" },
   { ";r", Snacks.picker.grep, desc = "Live grep" },
   { ";;", Snacks.picker.resume, desc = "Resume picker" },

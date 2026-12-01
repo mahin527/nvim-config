@@ -1,5 +1,6 @@
 -- File explorer
 require("oil").setup({
+  default_file_explorer = false, -- `nvim .` opens the Snacks sidebar explorer instead
   columns = {
     "icon",
     { "permissions", highlight = "Type" },

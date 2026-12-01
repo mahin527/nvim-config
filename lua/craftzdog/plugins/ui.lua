@@ -21,9 +21,14 @@ require("snacks").setup({
   notifier = { enabled = true },
   statuscolumn = { enabled = true },
   words = { enabled = true },
+  explorer = { enabled = true, replace_netrw = true },
   picker = {
     enabled = true,
     sources = {
+      explorer = {
+        hidden = true,
+        layout = { preset = "sidebar", preview = false, layout = { width = 36 } },
+      },
       files = { hidden = true },
       grep = { hidden = true },
     },
