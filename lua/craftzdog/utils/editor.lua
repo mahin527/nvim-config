@@ -174,4 +174,60 @@ function M.yank_absolute_path_with_line()
   vim.notify("Yanked: " .. path, vim.log.levels.INFO)
 end
 
+--- Apply all auto-fixable ESLint problems in a buffer (no-op without an eslint client)
+---@param bufnr integer
+function M.eslint_fix_all(bufnr)
+  local client = vim.lsp.get_clients({ bufnr = bufnr, name = "eslint" })[1]
+  if not client then
+    return
+  end
+  client:request_sync("workspace/executeCommand", {
+    command = "eslint.applyAllFixes",
+    arguments = {
+      {
+        uri = vim.uri_from_bufnr(bufnr),
+        version = vim.lsp.util.buf_versions[bufnr],
+      },
+    },
+  }, 2000, bufnr)
+end
+
+--- Pick a package.json script and run it in a bottom terminal (uses the lockfile's package manager)
+function M.run_npm_script()
+  local root = get_root()
+  local ok, pkg = pcall(function()
+    return vim.json.decode(table.concat(vim.fn.readfile(root .. "/package.json"), "\n"))
+  end)
+  if not ok or type(pkg.scripts) ~= "table" then
+    vim.notify("No package.json scripts found in " .. root, vim.log.levels.WARN)
+    return
+  end
+
+  local runner = "npm"
+  if file_exists(root .. "/pnpm-lock.yaml") then
+    runner = "pnpm"
+  elseif file_exists(root .. "/yarn.lock") then
+    runner = "yarn"
+  elseif file_exists(root .. "/bun.lockb") or file_exists(root .. "/bun.lock") then
+    runner = "bun"
+  end
+
+  local names = vim.tbl_keys(pkg.scripts)
+  table.sort(names)
+  vim.ui.select(names, {
+    prompt = "Run script (" .. runner .. ")",
+    format_item = function(name)
+      return name .. "  →  " .. pkg.scripts[name]
+    end,
+  }, function(name)
+    if not name then
+      return
+    end
+    Snacks.terminal.toggle({ runner, "run", name }, {
+      cwd = root,
+      win = { position = "bottom", height = 0.35 },
+    })
+  end)
+end
+
 return M

@@ -256,3 +256,292 @@ map({
   { "<leader>dh", "<cmd>CodeDiff history %<cr>", desc = "File history (current file)" },
   { "<leader>dH", "<cmd>CodeDiff history<cr>", desc = "File history (repo)" },
 })
+
+-- TypeScript source actions
+local source_action = function(kind)
+  return function()
+    vim.lsp.buf.code_action({ apply = true, context = { only = { kind }, diagnostics = {} } })
+  end
+end
+map({
+  { "<leader>co", source_action("source.organizeImports"), desc = "Organize imports" },
+  { "<leader>cu", source_action("source.removeUnusedImports"), desc = "Remove unused imports" },
+  { "<leader>cM", source_action("source.addMissingImports.ts"), desc = "Add missing imports" },
+})
+
+-- Flash
+map({
+  {
+    "gs",
+    function()
+      require("flash").jump()
+    end,
+    desc = "Flash jump",
+    mode = { "n", "x", "o" },
+  },
+  {
+    "gS",
+    function()
+      require("flash").treesitter()
+    end,
+    desc = "Flash treesitter select",
+    mode = { "n", "x", "o" },
+  },
+})
+
+-- Treesitter text objects
+local select = function(query)
+  return function()
+    require("nvim-treesitter-textobjects.select").select_textobject(query, "textobjects")
+  end
+end
+map({
+  { "af", select("@function.outer"), desc = "Around function", mode = { "x", "o" } },
+  { "if", select("@function.inner"), desc = "Inside function", mode = { "x", "o" } },
+  { "ac", select("@class.outer"), desc = "Around class", mode = { "x", "o" } },
+  { "ic", select("@class.inner"), desc = "Inside class", mode = { "x", "o" } },
+  { "aa", select("@parameter.outer"), desc = "Around argument", mode = { "x", "o" } },
+  { "ia", select("@parameter.inner"), desc = "Inside argument", mode = { "x", "o" } },
+})
+
+-- Debug (nvim-dap)
+local dap = function()
+  return require("dap")
+end
+map({
+  {
+    "<F5>",
+    function()
+      dap().continue()
+    end,
+    desc = "Debug: start/continue",
+  },
+  {
+    "<F9>",
+    function()
+      dap().toggle_breakpoint()
+    end,
+    desc = "Debug: toggle breakpoint",
+  },
+  {
+    "<F10>",
+    function()
+      dap().step_over()
+    end,
+    desc = "Debug: step over",
+  },
+  {
+    "<F11>",
+    function()
+      dap().step_into()
+    end,
+    desc = "Debug: step into",
+  },
+  {
+    "<F12>",
+    function()
+      dap().step_out()
+    end,
+    desc = "Debug: step out",
+  },
+  {
+    "<leader>xb",
+    function()
+      dap().toggle_breakpoint()
+    end,
+    desc = "Toggle breakpoint",
+  },
+  {
+    "<leader>xB",
+    function()
+      dap().set_breakpoint(vim.fn.input("Condition: "))
+    end,
+    desc = "Conditional breakpoint",
+  },
+  {
+    "<leader>xc",
+    function()
+      dap().continue()
+    end,
+    desc = "Start/continue",
+  },
+  {
+    "<leader>xr",
+    function()
+      dap().run_last()
+    end,
+    desc = "Run last",
+  },
+  {
+    "<leader>xt",
+    function()
+      dap().terminate()
+    end,
+    desc = "Terminate",
+  },
+  {
+    "<leader>xu",
+    function()
+      require("dapui").toggle()
+    end,
+    desc = "Toggle debug UI",
+  },
+  {
+    "<leader>xe",
+    function()
+      require("dapui").eval()
+    end,
+    desc = "Evaluate",
+    mode = { "n", "x" },
+  },
+})
+
+-- Test (neotest)
+local neotest = function()
+  return require("neotest")
+end
+map({
+  {
+    "<leader>tn",
+    function()
+      neotest().run.run()
+    end,
+    desc = "Run nearest test",
+  },
+  {
+    "<leader>tf",
+    function()
+      neotest().run.run(vim.fn.expand("%"))
+    end,
+    desc = "Run file tests",
+  },
+  {
+    "<leader>tl",
+    function()
+      neotest().run.run_last()
+    end,
+    desc = "Run last test",
+  },
+  {
+    "<leader>td",
+    function()
+      neotest().run.run({ strategy = "dap" })
+    end,
+    desc = "Debug nearest test",
+  },
+  {
+    "<leader>tS",
+    function()
+      neotest().run.stop()
+    end,
+    desc = "Stop test",
+  },
+  {
+    "<leader>ts",
+    function()
+      neotest().summary.toggle()
+    end,
+    desc = "Toggle test summary",
+  },
+  {
+    "<leader>to",
+    function()
+      neotest().output.open({ enter = true })
+    end,
+    desc = "Test output",
+  },
+  {
+    "<leader>tO",
+    function()
+      neotest().output_panel.toggle()
+    end,
+    desc = "Test output panel",
+  },
+  {
+    "<leader>tw",
+    function()
+      neotest().watch.toggle(vim.fn.expand("%"))
+    end,
+    desc = "Watch file tests",
+  },
+})
+
+-- Claude Code
+map({
+  { "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
+  { "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
+  { "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude session" },
+  { "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude session" },
+  { "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer to Claude" },
+  { "<leader>as", "<cmd>ClaudeCodeSend<cr>", desc = "Send selection to Claude", mode = "v" },
+  { "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept Claude diff" },
+  { "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny Claude diff" },
+})
+
+-- Node: run scripts, plain terminal
+map({
+  {
+    "<leader>nr",
+    function()
+      Craftzdog.editor.run_npm_script()
+    end,
+    desc = "Run package.json script",
+  },
+  {
+    "<leader>nn",
+    function()
+      Snacks.terminal.toggle(nil, { win = { position = "bottom", height = 0.35 } })
+    end,
+    desc = "Toggle terminal",
+  },
+  { "<Esc><Esc>", "<C-\\><C-n>", desc = "Terminal normal mode", mode = "t" },
+})
+
+-- package-info, only in package.json
+vim.api.nvim_create_autocmd("BufEnter", {
+  pattern = "package.json",
+  callback = function(ev)
+    map({
+      {
+        "<leader>ns",
+        function()
+          require("package-info").toggle()
+        end,
+        desc = "Toggle dependency versions",
+        buffer = ev.buf,
+      },
+      {
+        "<leader>nu",
+        function()
+          require("package-info").update()
+        end,
+        desc = "Update dependency",
+        buffer = ev.buf,
+      },
+      {
+        "<leader>nc",
+        function()
+          require("package-info").change_version()
+        end,
+        desc = "Change dependency version",
+        buffer = ev.buf,
+      },
+      {
+        "<leader>ni",
+        function()
+          require("package-info").install()
+        end,
+        desc = "Install new dependency",
+        buffer = ev.buf,
+      },
+      {
+        "<leader>nd",
+        function()
+          require("package-info").delete()
+        end,
+        desc = "Delete dependency",
+        buffer = ev.buf,
+      },
+    })
+  end,
+})

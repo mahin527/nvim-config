@@ -68,6 +68,48 @@ require("mini.diff").setup({
   },
 })
 
+-- Surround: sa/sd/sr (sf/sh disabled, they clash with oil float and window moves)
+require("mini.surround").setup({
+  mappings = {
+    add = "sa",
+    delete = "sd",
+    replace = "sr",
+    find = "",
+    find_left = "",
+    highlight = "",
+    update_n_lines = "",
+  },
+})
+
+-- JSX/HTML tag auto close and rename
+require("nvim-ts-autotag").setup()
+
+-- Motions
+require("flash").setup({
+  modes = { search = { enabled = false }, char = { enabled = false } },
+})
+
+-- Treesitter text objects and sticky context
+require("nvim-treesitter-textobjects").setup({
+  select = { lookahead = true },
+})
+require("treesitter-context").setup({ max_lines = 3 })
+
+-- Keymap hints
+require("which-key").setup({
+  delay = 400,
+  spec = {
+    { "<leader>c", group = "code" },
+    { "<leader>g", group = "git" },
+    { "<leader>y", group = "yank" },
+    { "<leader>b", group = "buffer" },
+    { "<leader>x", group = "debug" },
+    { "<leader>t", group = "test" },
+    { "<leader>n", group = "node" },
+    { "<leader>a", group = "ai (claude)" },
+  },
+})
+
 -- Git integration
 require("gitsigns").setup()
 
@@ -109,6 +151,7 @@ require("conform").setup({
     if vim.b[bufnr].disable_autoformat then
       return
     end
+    Craftzdog.editor.eslint_fix_all(bufnr)
     return {
       timeout_ms = 500,
       lsp_fallback = true,

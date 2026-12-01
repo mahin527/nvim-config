@@ -24,7 +24,26 @@ vim.pack.add({
   { src = gh("lewis6991/gitsigns.nvim") },
   { src = gh("linrongbin16/gitlinker.nvim") },
   { src = gh("brenoprata10/nvim-highlight-colors") },
+  { src = gh("windwp/nvim-ts-autotag") },
+  { src = gh("nvim-mini/mini.surround") },
+  { src = gh("folke/flash.nvim") },
+  { src = gh("folke/which-key.nvim") },
+  { src = gh("nvim-treesitter/nvim-treesitter-textobjects"), version = "main" },
+  { src = gh("nvim-treesitter/nvim-treesitter-context") },
+  { src = gh("b0o/SchemaStore.nvim") },
   { src = gh("stevearc/conform.nvim") },
+  -- Dev tools
+  { src = gh("mfussenegger/nvim-dap") },
+  { src = gh("rcarriga/nvim-dap-ui") },
+  { src = gh("theHamsta/nvim-dap-virtual-text") },
+  { src = gh("nvim-neotest/nvim-nio") },
+  { src = gh("nvim-lua/plenary.nvim") },
+  { src = gh("nvim-neotest/neotest") },
+  { src = gh("marilari88/neotest-vitest") },
+  { src = gh("nvim-neotest/neotest-jest") },
+  { src = gh("coder/claudecode.nvim") },
+  { src = gh("MunifTanjim/nui.nvim") },
+  { src = gh("vuki656/package-info.nvim") },
   -- LSP
   { src = gh("neovim/nvim-lspconfig") },
   { src = gh("mason-org/mason.nvim") },
@@ -36,5 +55,6 @@ require("craftzdog.plugins.treesitter")
 require("craftzdog.plugins.editor")
 require("craftzdog.plugins.lsp")
 require("craftzdog.plugins.util")
+require("craftzdog.plugins.dev")
 
 require("craftzdog.plugins.keymaps")
