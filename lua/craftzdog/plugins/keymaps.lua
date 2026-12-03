@@ -44,7 +44,7 @@ map({
     end,
     desc = "Yank file name without extension",
   },
-  { "<C-s>", "<cmd>w<cr>", desc = "Save file", mode = { "n", "i", "v" } },
+  { "<C-s>", "<cmd>silent w<cr>", desc = "Save file", mode = { "n", "i", "v" } },
 })
 
 -- Oil - File explorer
