@@ -84,3 +84,9 @@ require("vim._core.ui2").enable({
     pager = { height = 0.5 },
   },
 })
+
+-- With ui2 and 'cmdheight' = 0, a message emitted by a typed command opens the pager window,
+-- which steals focus: the "written" message of `:w` does this, so the next `:w` writes into the
+-- pager instead of the file. Run a bare `:w` silently; all other forms (`:w!`, `:wq`, `:w file`,
+-- `:write`) are left untouched.
+vim.cmd([[cnoreabbrev <expr> w (getcmdtype() ==# ':' && getcmdline() ==# 'w') ? 'silent w' : 'w']])
