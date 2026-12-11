@@ -60,3 +60,11 @@ keymap.set("v", "<leader>cc", ":<C-u>lua require('craftzdog.utils.editor').copy_
 keymap.set("n", "<leader>j", function()
   Craftzdog.editor.open_package_json()
 end, { desc = "Open package.json in floating window" })
+
+-- Move lines up/down (like VS Code's Alt+Up/Down)
+keymap.set("n", "<A-Down>", "<cmd>move .+1<cr>==", { desc = "Move line down", silent = true })
+keymap.set("n", "<A-Up>", "<cmd>move .-2<cr>==", { desc = "Move line up", silent = true })
+keymap.set("i", "<A-Down>", "<esc><cmd>move .+1<cr>==gi", { desc = "Move line down", silent = true })
+keymap.set("i", "<A-Up>", "<esc><cmd>move .-2<cr>==gi", { desc = "Move line up", silent = true })
+keymap.set("x", "<A-Down>", ":move '>+1<cr>gv=gv", { desc = "Move selection down", silent = true })
+keymap.set("x", "<A-Up>", ":move '<-2<cr>gv=gv", { desc = "Move selection up", silent = true })
