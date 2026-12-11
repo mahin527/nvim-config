@@ -354,4 +354,34 @@ function M.yank_name(modifier)
   vim.notify("Yanked " .. text)
 end
 
+--- Save the file buffer silently.
+--- ui2 can leave focus in a pager/message window (buftype set), where :w fails with E382.
+--- In that case save the file buffer in the previous (or any) normal window instead.
+function M.save()
+  local function is_file_win(win)
+    local b = vim.api.nvim_win_get_buf(win)
+    return vim.bo[b].buftype == "" and vim.api.nvim_buf_get_name(b) ~= ""
+  end
+  local win = vim.api.nvim_get_current_win()
+  if not is_file_win(win) then
+    local prev = vim.fn.win_getid(vim.fn.winnr("#"))
+    if prev ~= 0 and is_file_win(prev) then
+      win = prev
+    else
+      win = nil
+      for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        if is_file_win(w) then
+          win = w
+          break
+        end
+      end
+    end
+    if not win then
+      return
+    end
+    vim.api.nvim_set_current_win(win)
+  end
+  vim.cmd("silent write")
+end
+
 return M

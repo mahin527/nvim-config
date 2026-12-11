@@ -44,7 +44,14 @@ map({
     end,
     desc = "Yank file name without extension",
   },
-  { "<C-s>", "<cmd>silent w<cr>", desc = "Save file", mode = { "n", "i", "v" } },
+  {
+    "<C-s>",
+    function()
+      Craftzdog.editor.save()
+    end,
+    desc = "Save file",
+    mode = { "n", "i", "v" },
+  },
 })
 
 -- Oil - File explorer
