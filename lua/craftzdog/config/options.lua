@@ -85,6 +85,26 @@ require("vim._core.ui2").enable({
   },
 })
 
+-- ui2 reports one-line messages such as "5 lines yanked" with kind "list_cmd", which is routed to
+-- the pager above (for :ls, :reg, ...). Entering the pager moves the cursor into it. Keep
+-- multi-line list output in the pager, but show single-line messages in the plain msg window.
+do
+  local messages = require("vim._core.ui2.messages")
+  local msg_show = messages.msg_show
+  messages.msg_show = function(kind, content, ...)
+    if kind == "list_cmd" then
+      local text = {}
+      for _, chunk in ipairs(content) do
+        text[#text + 1] = chunk[2]
+      end
+      if not table.concat(text):find("\n") then
+        kind = ""
+      end
+    end
+    return msg_show(kind, content, ...)
+  end
+end
+
 -- With ui2 and 'cmdheight' = 0, a message emitted by a typed command opens the pager window,
 -- which steals focus: the "written" message of `:w` does this, so the next `:w` writes into the
 -- pager instead of the file. A bare `:w` runs the silent, pager-aware save; all other forms
