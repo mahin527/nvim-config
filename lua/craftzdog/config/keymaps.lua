@@ -68,3 +68,7 @@ keymap.set("i", "<A-Down>", "<esc><cmd>move .+1<cr>==gi", { desc = "Move line do
 keymap.set("i", "<A-Up>", "<esc><cmd>move .-2<cr>==gi", { desc = "Move line up", silent = true })
 keymap.set("x", "<A-Down>", ":move '>+1<cr>gv=gv", { desc = "Move selection down", silent = true })
 keymap.set("x", "<A-Up>", ":move '<-2<cr>gv=gv", { desc = "Move selection up", silent = true })
+
+-- Delete the selection with Backspace/Delete (without touching the registers), like VS Code
+keymap.set("x", "<BS>", '"_d', { desc = "Delete selection" })
+keymap.set("x", "<Del>", '"_d', { desc = "Delete selection" })
