@@ -38,9 +38,6 @@ vim.opt.title = true
 vim.opt.fillchars:append({ diff = "/" })
 
 vim.opt.ignorecase = true
-
--- Shift+Arrow/Home/End start a (visual) selection, plain movement keys end it, like VS Code
-vim.opt.keymodel = "startsel,stopsel"
 vim.opt.smartcase = true
 vim.opt.path:append("**")
 

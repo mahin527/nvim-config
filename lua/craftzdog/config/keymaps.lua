@@ -72,3 +72,40 @@ keymap.set("x", "<A-Up>", ":move '<-2<cr>gv=gv", { desc = "Move selection up", s
 -- Delete the selection with Backspace/Delete (without touching the registers), like VS Code
 keymap.set("x", "<BS>", '"_d', { desc = "Delete selection" })
 keymap.set("x", "<Del>", '"_d', { desc = "Delete selection" })
+
+-- Shift+Arrow/Home/End select text like VS Code. Plain arrows end a selection started this way,
+-- but extend one started with `v`/`V` (so 'keymodel' is not used: its "stopsel" ends both).
+do
+  local keys = { "Left", "Right", "Up", "Down", "Home", "End" }
+  local pending, shift_selected = false, false
+
+  vim.api.nvim_create_autocmd("ModeChanged", {
+    pattern = "*:[vV\22]",
+    callback = function()
+      shift_selected, pending = pending, false
+    end,
+  })
+  vim.api.nvim_create_autocmd("ModeChanged", {
+    pattern = "[vV\22]:*",
+    callback = function()
+      if not vim.fn.mode():match("^[vV\22]") then
+        shift_selected, pending = false, false
+      end
+    end,
+  })
+
+  for _, key in ipairs(keys) do
+    keymap.set("n", "<S-" .. key .. ">", function()
+      pending = true
+      return "v<" .. key .. ">"
+    end, { expr = true, remap = false, desc = "Select with Shift+" .. key })
+    keymap.set("i", "<S-" .. key .. ">", function()
+      pending = true
+      return "<C-o>v<" .. key .. ">"
+    end, { expr = true, remap = false, desc = "Select with Shift+" .. key })
+    keymap.set("x", "<S-" .. key .. ">", "<" .. key .. ">", { remap = false })
+    keymap.set("x", "<" .. key .. ">", function()
+      return (shift_selected and "<Esc>" or "") .. "<" .. key .. ">"
+    end, { expr = true, remap = false, desc = "Move (ends Shift selection)" })
+  end
+end
