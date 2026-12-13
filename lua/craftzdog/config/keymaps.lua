@@ -80,10 +80,63 @@ for _, lhs in ipairs({ "<C-BS>", "<C-h>" }) do
   keymap.set("n", lhs, '"_db', { desc = "Delete previous word" })
 end
 
+-- VS Code style clipboard / undo / editing keys (the terminal must pass the plain Ctrl keys through;
+-- Ctrl+Shift+C/V stay the terminal's own copy/paste). Ctrl+S (save) is in plugins/keymaps.lua.
+keymap.set("x", "<C-c>", '"+y', { desc = "Copy selection" })
+keymap.set("n", "<C-c>", '"+yy', { desc = "Copy line" })
+keymap.set("i", "<C-c>", '<C-o>"+yy', { desc = "Copy line" })
+keymap.set("x", "<C-x>", '"+d', { desc = "Cut selection" })
+keymap.set("n", "<C-x>", '"+dd', { desc = "Cut line" })
+keymap.set("i", "<C-x>", '<C-o>"+dd', { desc = "Cut line" })
+keymap.set("x", "<C-v>", '"+P', { desc = "Paste over selection" })
+keymap.set("n", "<C-v>", '"+P', { desc = "Paste" })
+keymap.set("i", "<C-v>", "<C-r><C-p>+", { desc = "Paste" })
+keymap.set("c", "<C-v>", "<C-r>+", { desc = "Paste" })
+keymap.set({ "i", "x" }, "<C-a>", "<Esc>gg<S-v>G", { desc = "Select all" })
+
+keymap.set("n", "<C-z>", "u", { desc = "Undo" })
+keymap.set("i", "<C-z>", "<C-o>u", { desc = "Undo" })
+keymap.set("n", "<C-y>", "<C-r>", { desc = "Redo" })
+keymap.set("i", "<C-y>", "<C-o><C-r>", { desc = "Redo" })
+
+-- Ctrl+/ toggles comments (terminals send <C-_> for it)
+for _, lhs in ipairs({ "<C-/>", "<C-_>" }) do
+  keymap.set("n", lhs, "gcc", { remap = true, desc = "Toggle comment" })
+  keymap.set("x", lhs, "gc", { remap = true, desc = "Toggle comment" })
+  keymap.set("i", lhs, "<C-o>gcc", { remap = true, desc = "Toggle comment" })
+end
+
+-- Ctrl+Delete deletes the next word
+keymap.set("i", "<C-Del>", '<C-o>"_dw', { desc = "Delete next word" })
+keymap.set("n", "<C-Del>", '"_dw', { desc = "Delete next word" })
+
+-- Tab / Shift+Tab indent and dedent the selection (and Shift+Tab dedents in insert mode)
+keymap.set("x", "<Tab>", ">gv", { desc = "Indent selection" })
+keymap.set("x", "<S-Tab>", "<gv", { desc = "Dedent selection" })
+keymap.set("i", "<S-Tab>", "<C-d>", { desc = "Dedent line" })
+
+-- Shift+Alt+Up/Down duplicates the line / selection
+keymap.set("n", "<A-S-Down>", "<cmd>copy .<cr>", { desc = "Duplicate line down", silent = true })
+keymap.set("n", "<A-S-Up>", "<cmd>copy .-1<cr>", { desc = "Duplicate line up", silent = true })
+keymap.set("i", "<A-S-Down>", "<cmd>copy .<cr>", { desc = "Duplicate line down", silent = true })
+keymap.set("i", "<A-S-Up>", "<cmd>copy .-1<cr>", { desc = "Duplicate line up", silent = true })
+keymap.set("x", "<A-S-Down>", ":copy '><cr>gv", { desc = "Duplicate selection down", silent = true })
+keymap.set("x", "<A-S-Up>", ":copy '<-1<cr>gv", { desc = "Duplicate selection up", silent = true })
+
 -- Shift+Arrow/Home/End select text like VS Code. Plain arrows end a selection started this way,
 -- but extend one started with `v`/`V` (so 'keymodel' is not used: its "stopsel" ends both).
 do
-  local keys = { "Left", "Right", "Up", "Down", "Home", "End" }
+  -- { select key, plain motion it extends with }
+  local keys = {
+    { "S-Left", "Left" },
+    { "S-Right", "Right" },
+    { "S-Up", "Up" },
+    { "S-Down", "Down" },
+    { "S-Home", "Home" },
+    { "S-End", "End" },
+    { "C-S-Left", "C-Left" },
+    { "C-S-Right", "C-Right" },
+  }
   local pending, shift_selected = false, false
 
   vim.api.nvim_create_autocmd("ModeChanged", {
@@ -101,18 +154,19 @@ do
     end,
   })
 
-  for _, key in ipairs(keys) do
-    keymap.set("n", "<S-" .. key .. ">", function()
+  for _, spec in ipairs(keys) do
+    local sel, mv = "<" .. spec[1] .. ">", "<" .. spec[2] .. ">"
+    keymap.set("n", sel, function()
       pending = true
-      return "v<" .. key .. ">"
-    end, { expr = true, remap = false, desc = "Select with Shift+" .. key })
-    keymap.set("i", "<S-" .. key .. ">", function()
+      return "v" .. mv
+    end, { expr = true, remap = false, desc = "Select with " .. sel })
+    keymap.set("i", sel, function()
       pending = true
-      return "<C-o>v<" .. key .. ">"
-    end, { expr = true, remap = false, desc = "Select with Shift+" .. key })
-    keymap.set("x", "<S-" .. key .. ">", "<" .. key .. ">", { remap = false })
-    keymap.set("x", "<" .. key .. ">", function()
-      return (shift_selected and "<Esc>" or "") .. "<" .. key .. ">"
+      return "<C-o>v" .. mv
+    end, { expr = true, remap = false, desc = "Select with " .. sel })
+    keymap.set("x", sel, mv, { remap = false })
+    keymap.set("x", mv, function()
+      return (shift_selected and "<Esc>" or "") .. mv
     end, { expr = true, remap = false, desc = "Move (ends Shift selection)" })
   end
 end
