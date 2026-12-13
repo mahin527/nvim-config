@@ -73,6 +73,13 @@ keymap.set("x", "<A-Up>", ":move '<-2<cr>gv=gv", { desc = "Move selection up", s
 keymap.set("x", "<BS>", '"_d', { desc = "Delete selection" })
 keymap.set("x", "<Del>", '"_d', { desc = "Delete selection" })
 
+-- Ctrl+Backspace deletes the previous word, like VS Code. Many terminals send <C-h> for it
+-- instead of <C-BS>, so map both.
+for _, lhs in ipairs({ "<C-BS>", "<C-h>" }) do
+  keymap.set("i", lhs, "<C-w>", { desc = "Delete previous word" })
+  keymap.set("n", lhs, '"_db', { desc = "Delete previous word" })
+end
+
 -- Shift+Arrow/Home/End select text like VS Code. Plain arrows end a selection started this way,
 -- but extend one started with `v`/`V` (so 'keymodel' is not used: its "stopsel" ends both).
 do
